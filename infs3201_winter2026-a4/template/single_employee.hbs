@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="/public/style.css">
+
+<h1>Employee Details</h1>
+Name: {{employeeDetails.name}}<br>
+Phone: {{employeeDetails.phone}}<br>
+<a href="/edit/{{employeeDetails._id}}">Edit Details</a>
+
+<h2>Shifts</h2>
+<table>
+<thead>
+    <tr><th>Date</th><th>Start Time</th><th>End Time</th></tr>
+</thead>
+<tbody>
+    {{#each shifts}}
+    <tr>
+        <td>{{date}}</td>
+        {{#if startEarly}}
+            <td class="early-time">{{startTime}}</td>
+        {{else}}
+            <td>{{startTime}}</td>
+        {{/if}}
+        <td>{{endTime}}</td>
+    </tr>
+    {{/each}}
+
+    <h2>Employee Documents</h2>
+
+<form method="POST" action="/upload-document/{{employeeDetails._id}}" enctype="multipart/form-data">
+    <input type="file" name="document" accept=".pdf" required>
+    <button type="submit">Upload PDF (Max 2MB, Max 5 documents)</button>
+</form>
+
+{{#if documents.length}}
+    <h3>Uploaded Documents ({{documents.length}}/5)</h3>
+    <ul>
+    {{#each documents}}
+        <li>
+            <a href="/download-document/{{this.filename}}">{{this.originalName}}</a>
+            - {{this.size}} bytes - Uploaded: {{this.uploadedAt}}
+        </li>
+    {{/each}}
+    </ul>
+{{else}}
+    <p>No documents uploaded yet.</p>
+{{/if}}
+</tbody>
+</table>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2FA Verification</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        .container { max-width: 400px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 5px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Two-Factor Authentication</h1>
+        {{#if message}}
+            <p class="error">{{message}}</p>
+        {{/if}}
+        {{#if attempts}}
+            <p>Attempts remaining: {{attempts}}</p>
+        {{/if}}
+        <form method="POST" action="/verify-2fa">
+            <label>Enter 6-digit code sent to your email:</label>
+            <input type="text" name="code" maxlength="6" required placeholder="000000">
+            <button type="submit">Verify</button>
+        </form>
+    </div>
+</body>
+</html>
